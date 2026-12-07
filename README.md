@@ -60,7 +60,7 @@ The two tracks solve related but different problems. Receive-side DSP changes th
 
 ## Status
 
-<badge>Concept / preprint — Version 0.2</badge>
+**Status:** Concept / preprint — Version 0.2
 
 This repository documents the concept and its proposed validation. No experimental performance claims are made yet. Results, code, audio examples, and revisions will be added as they are produced.
 
