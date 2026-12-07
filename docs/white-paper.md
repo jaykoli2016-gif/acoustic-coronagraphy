@@ -3,7 +3,7 @@
 
 **Author:** Jay Koli  
 **Project:** Independent research in audio engineering and signal processing  
-**Version:** 0.2 — Roman-inspired research update / concept preprint  
+**Version:** 0.3 — Preliminary numerical simulation update / concept preprint  
 **Date:** December 2026  
 **Status:** Exploratory; not peer reviewed
 
@@ -17,7 +17,7 @@ This paper investigates whether the engineering principles behind that iterative
 
 The analogy is conceptual, not a claim that a loudspeaker array is an acoustic deformable mirror or that optical performance can be transferred to sound. Acoustic propagation in rooms is frequency-dependent, reverberant and spatially constrained. Beamforming, adaptive noise cancellation and active sound-field control are established fields; the research question is whether a coordinated, target-preserving, iterative residual-control architecture offers measurable benefits over established baselines.
 
-This paper defines the Roman-inspired engineering connection, proposes receive-side and active-field architectures, establishes mathematical models and limitations, and outlines experiments required to test the concept. No acoustic performance results are claimed.
+This paper defines the Roman-inspired engineering connection, proposes receive-side and active-field architectures, establishes mathematical models and limitations, and reports a preliminary numerical simulation. These simulation outputs are not physical acoustic measurements and do not establish real-room performance.
 
 **Keywords:** acoustic wavefront control, acoustic coronagraphy, Roman Space Telescope, active sound-field control, beamforming, adaptive filtering, interference suppression, weak-signal detection, microphone arrays, secondary-source arrays.
 ---
@@ -490,7 +490,97 @@ These are hypotheses to test, not results.
 
 Success should be defined before experiments begin. At minimum, a proposed method should demonstrate repeatable interference reduction over a clearly specified baseline while maintaining an acceptable target-quality threshold and application-specific latency. Thresholds should be selected for the intended use case rather than invented in advance of measurement.
 
-## 10. Development roadmap
+## 10. Prototype 02: preliminary numerical simulation
+
+A second numerical prototype was developed to move beyond the single-frequency free-field baseline. It introduces a simplified rectangular room, specular reflections, a larger secondary-source array, two interference sources, a moving source, and repeated residual-measurement updates.
+
+### 10.1 Model configuration
+
+The simulated room measures 8 m × 6 m × 3.5 m. A finite image-source model is used with a scalar pressure-reflection coefficient of 0.78 and reflection order 2 along each axis. The propagation term is proportional to:
+
+```text
+H(r, f) = exp(-j k r) / r
+```
+
+The model includes specular image-source reflections, but not frequency-dependent wall impedance, diffraction, scattering, air absorption, diffuse reverberation, or measured room modes.
+
+The source arrangement is:
+
+- Desired source at (1.0, 4.75, 1.2) m.
+- Static interferer at (1.0, 1.0, 1.2) m.
+- Moving interferer following a path from approximately (1.0, 1.65, 1.2) m to (0.89, 3.01, 1.2) m, with a relative complex amplitude of 0.62 and phase offset of 0.55 radians.
+- Secondary array consisting of 48 idealized monopole sources in an 8 × 6 planar grid at x = 4.15 m, spanning y = 0.7–3.5 m and z = 0.55–2.85 m.
+
+The suppression zone is centered at (6.35, 2.2, 1.2) m and measures 1.0 m × 0.9 m. The target-preservation zone is centered at (6.35, 4.65, 1.2) m and measures 1.0 m × 0.8 m.
+
+The controller is optimized using 5 × 4 measurement points in each zone. Results are evaluated on a denser 11 × 9 grid in each zone to avoid reporting only the exact points used by the optimizer.
+
+### 10.2 Iterative controller
+
+At each iteration, the simulated plant produces a new residual measurement. The controller updates secondary-source drive phasors using a fixed estimated transfer matrix. The estimated transfer matrix is deliberately perturbed with 1.5% amplitude-error standard deviation and 1° phase-error standard deviation. Simulated measurement noise is added at 0.05% of the initial interference RMS level.
+
+The objective is:
+
+```text
+J(u) = ||p_i,s + G_s u||²
+     + alpha ||u||²
+     + beta ||G_t u||²
+```
+
+with alpha = 0.0002 and beta = 1.5.
+
+The first term reduces the interference field in the suppression zone. The second limits secondary-source drive effort. The third penalizes the secondary array's contribution in the target-preservation zone.
+
+An important idealization is that the controller receives an interference-only field estimate at the suppression-zone points. A physical system would need to obtain this through suitable reference microphones, a known source feed, or a robust interference estimator. A normal microphone does not inherently separate the wanted and unwanted components.
+
+### 10.3 Preliminary numerical results
+
+The frequency sweep uses 28 logarithmically spaced frequencies from 100 Hz to 8 kHz. The moving-source test uses nine source positions at 500 Hz.
+
+| Measurement | Simulation result |
+|---|---:|
+| Median suppression-zone reduction from 100–600 Hz | 17.01 dB |
+| Best suppression-zone reduction | 21.43 dB at 163 Hz |
+| Median secondary-field level relative to desired-source level in target zone, 100–600 Hz | −20.02 dB |
+| Median suppression-zone reduction across the full 100 Hz–8 kHz sweep | 1.75 dB |
+| Median secondary-field level relative to desired-source level across the full sweep | −7.60 dB |
+| Median suppression-zone reduction across nine moving-source snapshots at 500 Hz | 13.86 dB |
+| Median secondary-field level relative to desired-source level during moving-source test | −20.07 dB |
+
+The present geometry shows useful simulated suppression in a limited lower-frequency band. Performance deteriorates above approximately 700 Hz and becomes poor or negative at many higher-frequency points. The overall 100 Hz–8 kHz median is only 1.75 dB, so this configuration must not be described as a broadband solution.
+
+The moving-source test maintains a median simulated reduction of 13.86 dB across nine positions at 500 Hz. The controller re-measures the residual and updates its drive at each iteration, using the previous snapshot's drive as the starting point.
+
+The target-zone metric is the RMS secondary-control field divided by the RMS desired-source field. It indicates the relative level of the control contribution in that zone; it is not a complete measure of perceptual target distortion or total-field fidelity.
+
+### 10.4 Interpretation and limitations
+
+The frequency-dependent decline indicates that the current array geometry and controller do not provide uniform spatial control across the audio band. Finite aperture, element spacing, spatial sampling, room-transfer conditioning, and the simplified control objective are all possible contributors. The next step is to investigate denser or differently arranged arrays, frequency-dependent control regions, and improved optimization.
+
+These outputs are numerical simulations, not measurements from a physical room. The image-source model uses idealized monopoles and a frequency-independent scalar wall-reflection coefficient. It omits loudspeaker directivity, actuator limits, amplifier limits, nonlinearities, microphone calibration errors beyond the imposed transfer mismatch, real-time latency, and hardware-loop stability.
+
+The controller uses a fixed imperfect plant estimate; it does not yet identify the acoustic transfer paths online. The simulation's access to an interference-only reference is also an idealization that must be addressed in a practical design.
+
+### 10.5 Reproducibility
+
+The simulation code and run instructions are available in the repository:
+
+- `simulations/active_acoustic_room_control.py`
+- `simulations/README.md`
+- `results/prototype02_summary.md`
+- `results/prototype02_frequency_sweep.csv`
+- `results/prototype02_moving_source_tracking.csv`
+
+Run from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python simulations/active_acoustic_room_control.py
+```
+
+The simulation uses a fixed random seed. The script generates CSV data and diagnostic figures under `results/`.
+
+## 11. Development roadmap
 
 **Phase 1 — Literature and problem definition**
 - Review coronagraphy, adaptive filtering, beamforming, source separation, and active noise control.
@@ -524,21 +614,21 @@ Success should be defined before experiments begin. At minimum, a proposed metho
 - Document negative results and failure conditions.
 - Revise the framework based on evidence and external review.
 
-## 11. Discussion
+## 12. Discussion
 
 The value of the coronagraph analogy is that it encourages a system designer to think beyond suppressing the loudest component. In high-contrast imaging, residual light around the blocked source can still hide the faint object. In an acoustic environment, reducing a dominant source may leave reflections, reverberation, sidelobes, and correlated leakage that continue to mask a weak signal.
 
 However, the analogy must not obscure the extensive existing work in adaptive noise cancellation, beamforming, and active control of sound. These techniques already address many related problems. The proposed project should therefore be judged by whether its particular combination, constraints, and evaluation method produce a useful improvement over established approaches.
 
-The most promising first experiments are likely to be controlled environments with known reference signals and measurable target/interferer separation. A fully dynamic live-sound system should be considered a later and more demanding objective.
+The first numerical prototype suggests a useful low-frequency control region under the stated model assumptions, while also exposing a sharp loss of performance at higher frequencies. The moving-source simulation suggests that iterative updates can track a slowly changing interferer in this idealized scenario. These results are useful for guiding experiments, but they do not establish real-world performance. The next work should focus on stronger baseline comparisons, online transfer-path identification, realistic room data, and measured validation.
 
-## 12. Conclusion
+## 13. Conclusion
 
 Acoustic coronagraphy is proposed as a conceptual framework for high-contrast acoustic processing inspired by the iterative measurement-and-correction philosophy demonstrated by NASA's Roman Coronagraph Instrument. The terrestrial research program has two tracks: receive-side DSP that improves captured signals, and active acoustic field control that uses microphones, a calibrated acoustic model and secondary loudspeakers to reduce unwanted pressure in a defined zone while preserving a desired field elsewhere.
 
 The active-field track is the closer functional analogy to Roman's wavefront sensing and deformable-mirror control loop, but the physical implementation is fundamentally different. A loudspeaker array injects pressure waves into a room; it does not reproduce an optical deformable mirror. Acoustic control is frequency-dependent, spatially local and constrained by room reflections, actuator limits and stability.
 
-The underlying methods are established. Whether their organization into an iterative, target-preserving residual-control architecture provides a useful advantage remains unproven. The next step is to build reproducible simulations and controlled experiments, compare both tracks with established baselines, measure interference reduction alongside target preservation and spatial spillover, and publish the results—including limitations and failures.
+The underlying methods are established. The preliminary simulations demonstrate only that a particular idealized model can produce localized suppression in a limited frequency band; they do not prove a practical acoustic coronagraph. Whether the architecture provides an advantage over established active-noise-control and sound-field-control methods remains unproven. The next step is to compare it against established baselines, validate the room model with measured impulse responses, add online plant identification and realistic actuator constraints, and then test a carefully controlled physical rig.
 
 ---
 
@@ -563,4 +653,4 @@ The underlying methods are established. Whether their organization into an itera
 
 ## Research integrity statement
 
-This document presents an exploratory framework and proposed experiments. It does not report completed acoustic experiments, validated acoustic performance, or peer-reviewed findings. The Roman Coronagraph Instrument's optical demonstration is described using NASA's published material; its optical performance is not an acoustic benchmark. Adaptive noise cancellation, beamforming, and active noise control are established areas of research; this paper does not claim to have invented those methods. Any future claim of acoustic improvement will be supported by reproducible comparisons against clearly identified baselines.
+This document presents an exploratory framework and preliminary numerical simulation results. It does not report completed physical acoustic experiments, validated real-room performance, or peer-reviewed findings. The Roman Coronagraph Instrument's optical demonstration is described using NASA's published material; its optical performance is not an acoustic benchmark. Adaptive noise cancellation, beamforming, and active noise control are established areas of research; this paper does not claim to have invented those methods. Any future claim of acoustic improvement will be supported by reproducible comparisons against clearly identified baselines.
