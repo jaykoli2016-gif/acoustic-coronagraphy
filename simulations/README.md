@@ -4,6 +4,7 @@ This folder contains two progressively more realistic numerical prototypes.
 
 - `active_acoustic_control.py` — Prototype 01: single-frequency free-field baseline.
 - `active_acoustic_room_control.py` — Prototype 02: reflected-room model, frequency sweep, moving interferer, imperfect transfer estimates, and repeated residual-measurement updates.
+- `prototype03_broadband_intelligence.py` — Prototype 03: array optimization, frequency-dependent target-preserving control, online EWLS transfer-path identification, and ANC baseline comparison.
 
 ## Prototype 02: Active acoustic room control
 
@@ -108,3 +109,42 @@ This is a numerical concept simulation, not a measured acoustic experiment.
 6. Validate the model against measured impulse responses before designing a physical rig.
 
 All reported values must remain labeled as simulated until independently validated with measurements.
+
+
+## Prototype 03: broadband control and online identification
+
+- `prototype03_broadband_intelligence.py` — multi-frequency array selection, frequency-dependent target-preserving control, online EWLS transfer-path identification, and comparison against a suppression-only ANC baseline.
+
+### Run
+
+```bash
+python -m pip install -r requirements.txt
+python simulations/prototype03_broadband_intelligence.py
+```
+
+### What it does
+
+- Selects 12 secondary-source positions from 35 candidates using multi-frequency diversity and direct control-objective swap refinement.
+- Calculates independent complex control weights at 14 frequency bins from 125 Hz to 2 kHz.
+- Uses EWLS to estimate secondary-source-to-microphone transfer paths from probe snapshots.
+- Introduces a simulated 3% RMS gain / 2° RMS phase change halfway through identification and continues adapting.
+- Compares a suppression-only baseline (`target_weight = 0`) with target-preserving control and a uniform 12-source layout.
+- Evaluates the result on denser microphone grids than the controller's control points.
+
+### Preliminary results
+
+The optimized-array target-preserving controller produces a median 6.35 dB suppression across 125 Hz–2 kHz, compared with 6.09 dB for the suppression-only baseline. Its median secondary control field in the target zone is −8.77 dB relative to the desired field, compared with +2.00 dB for the baseline. In the 125–500 Hz band, target-preserving control produces 17.84 dB median suppression and target-zone control leakage of −17.51 dB relative to the desired field.
+
+The 1–2 kHz band remains weak: median target-preserving suppression is −0.44 dB. The placement search improves the full-band median by only 0.23 dB over the tested uniform layout. EWLS transfer-estimation error changes from a median 0.0365% before simulated drift to 0.6207% after adapting to the drift.
+
+These are simulation results, not physical measurements. “Broadband” currently means independently solved frequency bins; this prototype does not yet implement a causal time-domain MIMO filter. The model assumes an interference-only reference, idealized point sources, and a simplified image-source room. It does not include measured room responses, loudspeaker directivity, actuator limits, real-time latency, or hardware stability.
+
+### Outputs
+
+- `results/prototype03_optimized_array.csv`
+- `results/prototype03_uniform_array.csv`
+- `results/prototype03_array_selection.csv`
+- `results/prototype03_summary.md`
+- `results/prototype03_broadband_benchmark.png`
+
+The optimized and uniform comparisons use paired random seeds. The simulation code and CSV outputs are committed for reproducibility.
