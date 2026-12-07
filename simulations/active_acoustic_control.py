@@ -398,17 +398,23 @@ def main() -> None:
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path(__file__).resolve().parents[1]
-        / "results"
-        / "active_acoustic_control_500hz.png",
-        help="Path for the output diagnostic figure.",
+        default=None,
+        help="Path for the output diagnostic figure (default name follows the selected frequency).",
     )
     args = parser.parse_args()
 
     if args.frequency <= 0:
         parser.error("--frequency must be greater than zero.")
 
-    metrics = run_simulation(args.frequency, args.output)
+    output_path = args.output
+    if output_path is None:
+        output_path = (
+            Path(__file__).resolve().parents[1]
+            / "results"
+            / f"active_acoustic_control_{args.frequency:g}hz.png"
+        )
+
+    metrics = run_simulation(args.frequency, output_path)
     print("Acoustic Coronagraphy — active field-control concept simulation")
     print("Model: single-frequency, steady-state, free-field phasor approximation")
     print(f"Frequency: {metrics['frequency_hz']:.1f} Hz")
@@ -425,7 +431,7 @@ def main() -> None:
         f"{metrics['maximum_secondary_drive_magnitude']:.4f}"
     )
     print(f"Optimizer iterations: {int(metrics['optimizer_iterations'])}")
-    print(f"Figure saved to: {args.output}")
+    print(f"Figure saved to: {output_path}")
     print()
     print(
         "Caution: these are idealized simulation results, not measured room-acoustic "
