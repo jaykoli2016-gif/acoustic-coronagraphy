@@ -68,6 +68,36 @@ python simulations/active_acoustic_control.py
 
 The script generates a diagnostic figure under `results/`. The current model is single-frequency and assumes perfectly known free-field transfer functions.
 
+## Prototype 02 — Reflected-room simulation
+
+The second prototype adds a simplified rectangular-room image-source model, two interference sources (one moving), a 48-element secondary loudspeaker array, and iterative residual measurement and correction.
+
+**Preliminary numerical results:**
+
+| Measurement | Result |
+|---|---:|
+| Median suppression reduction, 100–600 Hz | 17.01 dB |
+| Best suppression reduction | 21.43 dB at 163 Hz |
+| Median secondary-field / desired-source level in target zone, 100–600 Hz | −20.02 dB |
+| Median reduction across nine moving-source snapshots at 500 Hz | 13.86 dB |
+| Median suppression reduction across the full 100 Hz–8 kHz sweep | 1.75 dB |
+
+The model performs best in a limited low-frequency band. Performance deteriorates above approximately 700 Hz, showing that the present array geometry is not broadband. The controller also assumes access to an interference-only reference; a real implementation would need reference sensors, a known source feed, or a reliable estimator.
+
+These are simulated values, not measurements from a physical room.
+
+- [Prototype 02 Python code](simulations/active_acoustic_room_control.py)
+- [Prototype 02 simulation guide](simulations/README.md)
+- [Numerical results summary](results/prototype02_summary.md)
+- [Frequency sweep data](results/prototype02_frequency_sweep.csv)
+- [Moving-source data](results/prototype02_moving_source_tracking.csv)
+
+Run from the repository root:
+
+```bash
+python simulations/active_acoustic_room_control.py
+```
+
 ## Research questions
 
 1. Can a spatial suppression stage reduce a dominant source without unacceptable loss of the target?
@@ -78,13 +108,19 @@ The script generates a diagnostic figure under `results/`. The current model is 
 
 ## Status
 
-**Status:** Concept / preprint — Version 0.2
+**Status:** Concept / preprint with preliminary numerical simulations — Version 0.3
 
-This repository documents the concept and its proposed validation. No experimental performance claims are made yet. Results, code, audio examples, and revisions will be added as they are produced.
+Prototype 02 now includes a reflected-room model, a 48-element secondary-source array, a frequency sweep, a moving interferer, imperfect transfer estimates, and repeated residual-measurement updates. The results are simulation outputs only; no physical acoustic measurements have been made.
 
 ## Repository structure
 
-- `docs/white-paper.md` — Roman-inspired conceptual white paper and validation plan
+- `docs/white-paper.md` — Roman-inspired research white paper
+- `simulations/active_acoustic_control.py` — Prototype 01 free-field baseline
+- `simulations/active_acoustic_room_control.py` — Prototype 02 reflected-room and iterative-control simulation
+- `simulations/README.md` — simulation methods, assumptions, and run instructions
+- `results/prototype02_summary.md` — preliminary numerical results and limitations
+- `results/prototype02_frequency_sweep.csv` — frequency-sweep data
+- `results/prototype02_moving_source_tracking.csv` — moving-source data
 
 ## Author
 
