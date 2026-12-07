@@ -98,6 +98,39 @@ Run from the repository root:
 python simulations/active_acoustic_room_control.py
 ```
 
+## Prototype 03 — Broadband acoustic wavefront intelligence
+
+Prototype 03 adds a multi-frequency placement search, frequency-dependent target-preserving control, online EWLS transfer-path identification, and a conventional suppression-only ANC comparison.
+
+| Metric | Simulation result |
+|---|---:|
+| Target-preserving reduction, 125–500 Hz | 17.84 dB |
+| Conventional ANC reduction, 125–500 Hz | 20.45 dB |
+| Target-zone control / desired field, 125–500 Hz | −17.51 dB |
+| Target-preserving reduction, 125 Hz–2 kHz | 6.35 dB |
+| Conventional ANC reduction, 125 Hz–2 kHz | 6.09 dB |
+| Target-zone control / desired field, 125 Hz–2 kHz | −8.77 dB |
+| Conventional ANC target-zone control / desired field | +2.00 dB |
+| EWLS transfer error after simulated channel drift | 0.6207% |
+| Optimized layout vs uniform layout, full-band median reduction | 6.35 vs 6.12 dB |
+
+The target-preserving controller reduces the median control contribution in the target zone by approximately 10.8 dB relative to the suppression-only baseline across 125 Hz–2 kHz. The 1–2 kHz band remains weak, with a median reduction of −0.44 dB. The array-placement gain is modest.
+
+These values are simulated, not measured. “Broadband” currently refers to independently solved frequency bins, not a causal real-time MIMO filter.
+
+- [Prototype 03 Python simulation](simulations/prototype03_broadband_intelligence.py)
+- [Prototype 03 simulation guide](simulations/README.md)
+- [Prototype 03 results and limitations](results/prototype03_summary.md)
+- [Optimized-array data](results/prototype03_optimized_array.csv)
+- [Uniform-array baseline data](results/prototype03_uniform_array.csv)
+- [Selected array positions](results/prototype03_array_selection.csv)
+
+Run from the repository root:
+
+```bash
+python simulations/prototype03_broadband_intelligence.py
+```
+
 ## Research questions
 
 1. Can a spatial suppression stage reduce a dominant source without unacceptable loss of the target?
@@ -108,9 +141,9 @@ python simulations/active_acoustic_room_control.py
 
 ## Status
 
-**Status:** Concept / preprint with preliminary numerical simulations — Version 0.3
+**Status:** Concept / preprint with preliminary numerical simulations — Version 0.4
 
-Prototype 02 now includes a reflected-room model, a 48-element secondary-source array, a frequency sweep, a moving interferer, imperfect transfer estimates, and repeated residual-measurement updates. The results are simulation outputs only; no physical acoustic measurements have been made.
+Prototype 03 adds multi-frequency array placement, frequency-dependent target-preserving control, online EWLS transfer-path identification with simulated channel drift, and a suppression-only ANC baseline. All results remain numerical simulations; no physical acoustic measurements have been made.
 
 ## Repository structure
 
@@ -121,6 +154,11 @@ Prototype 02 now includes a reflected-room model, a 48-element secondary-source 
 - `results/prototype02_summary.md` — preliminary numerical results and limitations
 - `results/prototype02_frequency_sweep.csv` — frequency-sweep data
 - `results/prototype02_moving_source_tracking.csv` — moving-source data
+- `simulations/prototype03_broadband_intelligence.py` — Prototype 03 broadband-control simulation
+- `results/prototype03_summary.md` — Prototype 03 results and limitations
+- `results/prototype03_optimized_array.csv` — optimized-array frequency sweep
+- `results/prototype03_uniform_array.csv` — uniform-array comparison
+- `results/prototype03_array_selection.csv` — selected secondary-source positions
 
 ## Author
 
