@@ -3,7 +3,7 @@
 
 **Author:** Jay Koli  
 **Project:** Independent research in audio engineering and signal processing  
-**Version:** 0.1 — Concept paper / preprint  
+**Version:** 0.2 — Roman-inspired research update / concept preprint  
 **Date:** December 2026  
 **Status:** Exploratory; not peer reviewed
 
@@ -11,16 +11,15 @@
 
 ## Abstract
 
-Astronomical coronagraphy addresses a high-dynamic-range observation problem: a very bright source can overwhelm the much weaker structure located near it. By suppressing the bright source and controlling residual scattered or diffracted light, a coronagraph makes faint nearby features easier to observe. This paper explores an analogous design principle for audio engineering.
+Astronomical coronagraphy addresses a high-dynamic-range observation problem: a very bright source can overwhelm much weaker nearby structure. NASA's Nancy Grace Roman Space Telescope carries a Coronagraph Instrument that demonstrates active optical suppression in space. In a December 7, 2026 update, NASA reported that the instrument suppressed more than 99.9999% of the light from Beta Carinae during a technology demonstration. The reported process uses coronagraphic masks, deformable mirrors, wavefront sensing and iterative "dark-hole digging" to measure and correct residual starlight.
 
-The proposed term **acoustic coronagraphy** describes a multi-stage signal-processing framework intended to suppress a dominant acoustic interferer and its residual leakage while preserving a weaker sound source of interest. A possible implementation combines microphone-array beamforming or spatial nulling, adaptive estimation from one or more reference channels, constrained residual suppression, and continuous monitoring of target preservation, latency, and stability.
+This paper investigates whether the engineering principles behind that iterative measurement-and-correction loop can inspire an Earth-based acoustic system. The proposed concept, **acoustic coronagraphy**, has two complementary research tracks. The first is receive-side signal processing: microphone-array beamforming, adaptive reference cancellation and constrained residual suppression. The second—and the closer functional analogue to active optical wavefront control—is active acoustic field control: microphones measure residual sound pressure, a controller estimates the acoustic transfer paths, and a secondary loudspeaker array is iteratively adjusted to reduce unwanted pressure in a defined suppression zone while preserving a desired sound field in a separate target zone.
 
-The analogy is conceptual, not a claim that optical coronagraphs and acoustic systems operate identically. Sound propagates through a medium, interacts with room boundaries, and is captured by sensors with different spatial and temporal limitations from optical instruments. Moreover, adaptive noise cancellation, beamforming, and active sound control are established fields. The research question is whether their coordinated use, organized around the high-contrast detection problem, can produce a useful and measurable architecture for live sound, recording, broadcast, and acoustic monitoring.
+The analogy is conceptual, not a claim that a loudspeaker array is an acoustic deformable mirror or that optical performance can be transferred to sound. Acoustic propagation in rooms is frequency-dependent, reverberant and spatially constrained. Beamforming, adaptive noise cancellation and active sound-field control are established fields; the research question is whether a coordinated, target-preserving, iterative residual-control architecture offers measurable benefits over established baselines.
 
-This paper defines the concept, proposes a signal model and processing architecture, identifies limitations, and outlines experiments required to determine whether the approach offers practical benefits. No measured results or performance claims are presented.
+This paper defines the Roman-inspired engineering connection, proposes receive-side and active-field architectures, establishes mathematical models and limitations, and outlines experiments required to test the concept. No acoustic performance results are claimed.
 
-**Keywords:** acoustics, live sound, digital signal processing, coronagraphy, beamforming, adaptive filtering, interference suppression, weak-signal detection, microphone arrays, source separation.
-
+**Keywords:** acoustic wavefront control, acoustic coronagraphy, Roman Space Telescope, active sound-field control, beamforming, adaptive filtering, interference suppression, weak-signal detection, microphone arrays, secondary-source arrays.
 ---
 
 ## 1. Introduction
@@ -36,6 +35,8 @@ The proposed research starts with a different organizing question:
 This resembles the high-contrast imaging problem addressed by astronomical coronagraphy. The analogy is useful because it emphasizes that suppressing the main source is only part of the task. Residual energy, leakage, scattering, and unwanted side responses can continue to obscure the faint signal even after the strongest component has been reduced.
 
 The project therefore investigates a staged architecture rather than a single filter.
+
+A timely engineering reference is NASA's Nancy Grace Roman Space Telescope. On December 7, 2026, NASA reported a coronagraph technology demonstration in which the instrument suppressed more than 99.9999% of the light from Beta Carinae. NASA describes the procedure as iterative "dark-hole digging": the team measures residual starlight, determines corrections, and repeats the process. The Roman instrument combines optical masks, two deformable mirrors, wavefront sensing and control. This paper uses that architecture as inspiration for a terrestrial acoustic research program, while keeping the differences between optical and acoustic physics explicit.
 
 ## 2. The coronagraph analogy
 
@@ -73,6 +74,40 @@ For this project, **acoustic coronagraphy** is a proposed signal-processing fram
 5. Measures suppression, target distortion, latency, and stability rather than optimizing interference reduction alone.
 
 The name describes the design objective. It does not imply a new acoustic law or a replacement for established beamforming and noise-control methods.
+
+### 2.4 NASA's Roman Coronagraph Instrument as a contemporary engineering reference
+
+The Roman Coronagraph Instrument is a technology demonstration carried aboard NASA's Nancy Grace Roman Space Telescope. It is designed to demonstrate technologies for suppressing a bright host star so that much fainter nearby planets and circumstellar structures can eventually be observed directly.
+
+In its December 7, 2026 report, NASA described a demonstration using Beta Carinae. The team selected this bright star as a suitable test target and reported suppressing more than 99.9999% of its light. NASA describes the procedure as "dark-hole digging": an iterative process in which the instrument's residual starlight is measured, corrections are calculated, and the process is repeated. The team reported carrying out dozens of hour-long iterations. The instrument uses coronagraphic masks and two deformable mirrors with thousands of actuators, guided by wavefront sensing and control. NASA also notes that calculations are processed on the ground between iterations because of their computational complexity.
+
+This is an important modern example of a closed-loop, high-contrast control system. Its significance for this project is the engineering sequence:
+
+1. Measure the residual field rather than relying only on the initial model.
+2. Estimate the error that is still limiting the desired observation.
+3. Calculate a constrained correction.
+4. Apply the correction through controllable actuators.
+5. Measure again and repeat.
+6. Evaluate the final result against a defined contrast and noise requirement.
+
+Roman's result is an optical technology demonstration. It does not demonstrate acoustic suppression, and the Beta Carinae observation is not a detection of an exoplanet. The Roman system's optical masks, deformable mirrors, detectors and wavefront-control algorithms cannot simply be transplanted into a room.
+
+### 2.5 Translating the engineering principle—not the optical hardware
+
+A possible acoustic translation is:
+
+| Roman coronagraph system | Research analogue in an acoustic environment | Important distinction |
+|---|---|---|
+| Optical masks | Directional sensing, spatial filtering or signal-domain rejection | A digital filter is not a physical optical mask |
+| Deformable mirrors and actuators | Secondary loudspeaker array and its control channels | Loudspeakers inject pressure waves; they do not reshape a mirror or directly correct an optical wavefront |
+| Wavefront sensing | Calibrated microphone array measuring complex acoustic pressure | Microphones sample a room-dependent pressure field |
+| Residual starlight measurement | Residual acoustic pressure and interference measurement | Room reflections and diffuse sound complicate attribution |
+| Iterative "dark-hole digging" | Repeated measurement and optimization of a localized acoustic suppression zone | Acoustic control is frequency-dependent and spatially local |
+| High-contrast imaging detector | Measurement microphones and audio analysis | Audio success must include target preservation, artifacts and latency |
+
+The closest physical research analogue is **active acoustic field control**, where a secondary-source array is adjusted in a feedback loop using microphone measurements. A separate receive-side DSP track can apply the same iterative philosophy to recorded signals, but it changes the captured signal rather than the physical sound field.
+
+The phrase *acoustic dark zone* may be used for a defined region where unwanted acoustic pressure is reduced. It should not be understood as silence throughout a venue. A localized reduction can coexist with increased sound pressure elsewhere, and a useful design must specify both suppression and target-preservation regions.
 
 ## 3. Design principles
 
@@ -150,6 +185,72 @@ y[n] = G_residual(e[n], spatial_data, reference_data)
 where G_residual is a constrained residual-suppression process. Its design is an open research question.
 
 ## 5. Proposed processing architecture
+
+The project separates two related architectures. They may eventually be combined, but they should first be developed and evaluated independently because they act on different parts of the electroacoustic system.
+
+### 5.1 Receive-side acoustic coronagraphy
+
+The receive-side track operates on microphone signals. It may combine spatial filtering, reference-based adaptive cancellation, residual analysis and target-preserving suppression. It can improve the signal delivered by a microphone system, but it does not physically cancel sound in the room or create a quiet zone for a listener.
+
+This track is likely to be the most accessible first software prototype because it can begin with recorded multichannel audio and simulated room responses.
+
+### 5.2 Active acoustic wavefront-inspired control
+
+The active-field track is the closer functional analogue to Roman's iterative wavefront-control loop. A microphone array measures sound pressure at a set of control points. A controller uses a calibrated or continuously estimated acoustic transfer matrix to determine how secondary loudspeakers should be driven. The loudspeakers generate secondary pressure waves that alter the combined field.
+
+At a given frequency, a simplified model is:
+
+```text
+p(f) = p_0(f) + G(f) u(f)
+```
+
+where:
+
+- p(f) is the measured complex pressure vector after control.
+- p_0(f) is the baseline pressure field without secondary control.
+- G(f) is the acoustic transfer matrix from secondary loudspeakers to measurement microphones.
+- u(f) is the vector of secondary-loudspeaker drive signals.
+
+The baseline field p_0 may contain both the desired source and the unwanted interference. A research controller should not simply minimize pressure everywhere. Instead, it should define a **suppression zone** and a **target-preservation zone**.
+
+One conceptual optimization is:
+
+```text
+u*(f) = argmin_u || W_s(f) [p_0(f) + G(f)u] ||^2
+        + lambda ||u||^2
+
+subject to:
+
+|| W_t(f) [p_0(f) + G(f)u - p_target(f)] ||^2 <= epsilon
+```
+
+where:
+
+- W_s selects or weights measurement points in the suppression zone.
+- W_t selects or weights points in the target-preservation zone.
+- p_target is the desired pressure field to preserve in that zone.
+- lambda regularizes control effort.
+- epsilon sets an allowed target-field deviation.
+
+This is a simplified frequency-domain research model, not a finished controller. A practical implementation would need to account for actuator limits, sensor noise, model mismatch, causality, latency, stability, and the frequency-dependent behavior of the room.
+
+### 5.3 Iterative residual-control loop
+
+A Roman-inspired acoustic control experiment could follow this loop:
+
+1. **Measure:** capture the baseline and current residual pressure field with a calibrated microphone array.
+2. **Estimate:** identify the acoustic transfer paths from each secondary loudspeaker to each measurement point.
+3. **Define constraints:** specify where interference should be reduced and where a desired sound field must be preserved.
+4. **Calculate:** solve for a bounded update to the secondary-loudspeaker drive signals.
+5. **Apply:** reproduce the updated control signals through the secondary-source array.
+6. **Re-measure:** capture the resulting pressure field and compare it with the model.
+7. **Iterate safely:** update the model and control signals only while stability, target preservation and actuator limits remain satisfied.
+
+This is analogous to the *process* of iterative dark-hole digging, not a literal acoustic version of Roman's optical algorithm. The number of iterations, update rate and control strategy must be determined experimentally. Roman's hour-long optical iterations should not be interpreted as a required or appropriate audio update rate.
+
+### 5.4 Hybrid architecture
+
+A future hybrid system could use active field control to reduce interference in a physical region and receive-side DSP to improve a particular microphone channel. The two loops would need to be coordinated: a secondary loudspeaker may reduce pressure at one microphone while increasing it at another, and an adaptive microphone processor could otherwise misinterpret the controlled field as a changing source. Hybrid development should therefore follow, not precede, separate validation of each track.
 
 ### Stage 1 — Acoustic observation and calibration
 
@@ -297,6 +398,14 @@ A moving performer, microphone, loudspeaker, or audience changes the acoustic tr
 
 Long adaptive filters, frequency-domain processing, and multi-stage algorithms can introduce latency. Time-varying suppression can also create musical noise, transient smearing, or unnatural timbre. These effects must be measured and listened to, not inferred from attenuation numbers alone.
 
+### 8.7 Spatial locality and spillover in active field control
+
+Active acoustic cancellation is generally effective only over a defined region and frequency range. A pressure minimum at one microphone does not imply a quiet area throughout a room. Spatial gradients, reflections, source movement and the finite number of secondary sources can produce substantial spillover outside the controlled zone. A controller must map both the suppression zone and surrounding areas, and must avoid creating unacceptable increases elsewhere.
+
+### 8.8 Control effort, stability and safety
+
+Secondary loudspeakers have finite excursion, power and thermal limits. A controller that attempts to compensate for a poorly conditioned or inaccurate acoustic model may demand excessive output or become unstable. Regularization, output limiting, model-confidence checks, conservative adaptation and a reliable bypass are essential. Active control must not compromise safe sound levels or the normal operation of the venue.
+
 ### 8.7 Feedback is a different problem
 
 Acoustic feedback is a closed-loop stability problem involving the microphone, signal chain, loudspeaker, room, and return path. The proposed framework may help observe or characterize dominant resonant energy, but it is not a substitute for feedback control, system tuning, microphone placement, gain management, or stable electroacoustic design.
@@ -305,21 +414,38 @@ Acoustic feedback is a closed-loop stability problem involving the microphone, s
 
 The concept should be evaluated against established baselines before claims of practical benefit are made.
 
-### 9.1 Initial prototype
+### 9.1 Experiment A — Receive-side DSP
 
 Begin with offline multichannel audio processing. Use recorded or simulated signals with separately available target and interference stems. This allows the target and interferer to be measured independently.
 
-The first prototype should compare:
+Compare:
 
 1. Unprocessed primary microphone signal.
 2. Conventional fixed filtering.
 3. Single-stage beamforming.
 4. Single-stage adaptive reference cancellation.
-5. A proposed two-stage, target-constrained architecture.
+5. A proposed two-stage, target-constrained residual-suppression architecture.
 
 The exact algorithms and parameters should be documented so that tests can be reproduced.
 
-### 9.2 Test conditions
+### 9.2 Experiment B — Active acoustic field control
+
+Build a small controlled test area with a primary target source, a separate interference source, a secondary loudspeaker array, and a grid of measurement microphones. First measure the uncontrolled field and the transfer paths from each secondary loudspeaker to each microphone. Then define a suppression zone and a separate target-preservation zone.
+
+Compare:
+
+1. No active control.
+2. A conventional single-zone active noise-control baseline.
+3. A model-based constrained controller.
+4. An iterative residual-measurement and correction controller inspired by the Roman control-loop philosophy.
+
+Measure the pressure reduction inside the suppression zone, target-field deviation in the preservation zone, sound-pressure changes outside both zones, secondary-source effort, convergence behavior, stability and latency. Repeat the tests at multiple frequencies and with different source positions and room conditions. A result at one microphone position must not be presented as room-wide cancellation.
+
+### 9.3 Combined and hybrid testing
+
+Only after the two tracks have been evaluated independently should a hybrid test combine active field control with receive-side DSP. The test should examine whether the loops interact, whether the microphone processor remains stable as the acoustic field changes, and whether the combined system improves the overall target/interference trade-off.
+
+### 9.4 Test conditions
 
 Vary one factor at a time before testing combinations:
 
@@ -334,7 +460,7 @@ Vary one factor at a time before testing combinations:
 
 Tests should include both controlled simulations and real-room recordings. Simulated results alone are not sufficient evidence of live-sound performance.
 
-### 9.3 Metrics
+### 9.5 Metrics
 
 Report at least:
 
@@ -351,7 +477,7 @@ Report at least:
 
 No single metric is sufficient. A system that achieves high interference attenuation but damages the target or adds unacceptable latency should not be considered successful.
 
-### 9.4 Proposed hypotheses
+### 9.6 Proposed hypotheses
 
 - **H1:** Under conditions where the reference channel captures interference with limited target leakage, adaptive cancellation will reduce residual interference compared with a spatial-only baseline.
 - **H2:** A second constrained suppression stage may improve rejection of residual interference, but may also reduce target preservation if its constraints are inadequate.
@@ -360,7 +486,7 @@ No single metric is sufficient. A system that achieves high interference attenua
 
 These are hypotheses to test, not results.
 
-### 9.5 Success criteria
+### 9.7 Success criteria
 
 Success should be defined before experiments begin. At minimum, a proposed method should demonstrate repeatable interference reduction over a clearly specified baseline while maintaining an acceptable target-quality threshold and application-specific latency. Thresholds should be selected for the intended use case rather than invented in advance of measurement.
 
@@ -371,23 +497,29 @@ Success should be defined before experiments begin. At minimum, a proposed metho
 - Select one narrow use case and define the desired source and dominant interferer.
 - Establish baseline algorithms and evaluation metrics.
 
-**Phase 2 — Offline simulation**
+**Phase 2 — Receive-side offline simulation**
 - Generate or collect multichannel test signals.
 - Simulate array geometry and room impulse responses.
 - Compare beamforming and adaptive-reference methods.
 - Log target preservation and interference rejection separately.
 
-**Phase 3 — Measured-room experiments**
-- Record controlled tests in a dry room and a reverberant venue.
-- Introduce source movement and reference contamination.
-- Evaluate robustness and repeatability.
+**Phase 3 — Active-field simulation and small-scale rig**
+- Model a secondary loudspeaker array and microphone grid.
+- Estimate acoustic transfer paths and test constrained control in simulation.
+- Build a low-power controlled experiment with separate suppression and target-preservation zones.
+- Map the controlled zone and spillover outside it.
 
-**Phase 4 — Real-time feasibility**
+**Phase 4 — Measured-room experiments**
+- Record controlled tests in a dry room and a reverberant venue.
+- Introduce source movement, model mismatch and reference contamination.
+- Evaluate robustness, target preservation and repeatability.
+
+**Phase 5 — Real-time feasibility**
 - Profile processing load and latency.
 - Test safe adaptation, bypass behavior, and recovery.
 - Determine whether the approach is appropriate for a plugin, standalone processor, or analysis tool.
 
-**Phase 5 — Publication and reproducibility**
+**Phase 6 — Publication and reproducibility**
 - Publish code, test signals where licensing permits, configurations, and measurement results.
 - Document negative results and failure conditions.
 - Revise the framework based on evidence and external review.
@@ -402,17 +534,25 @@ The most promising first experiments are likely to be controlled environments wi
 
 ## 12. Conclusion
 
-Acoustic coronagraphy is proposed as a conceptual framework for high-contrast acoustic signal processing: suppress a dominant source, reduce the residual interference that remains, and preserve the weaker signal of interest.
+Acoustic coronagraphy is proposed as a conceptual framework for high-contrast acoustic processing inspired by the iterative measurement-and-correction philosophy demonstrated by NASA's Roman Coronagraph Instrument. The terrestrial research program has two tracks: receive-side DSP that improves captured signals, and active acoustic field control that uses microphones, a calibrated acoustic model and secondary loudspeakers to reduce unwanted pressure in a defined zone while preserving a desired field elsewhere.
 
-A candidate implementation combines spatial filtering, adaptive reference cancellation, a second constrained residual-suppression stage, and continuous quality monitoring. The concept is technically plausible as a research direction because its building blocks are established signal-processing methods. Whether their coordinated use offers a meaningful advantage remains unproven.
+The active-field track is the closer functional analogy to Roman's wavefront sensing and deformable-mirror control loop, but the physical implementation is fundamentally different. A loudspeaker array injects pressure waves into a room; it does not reproduce an optical deformable mirror. Acoustic control is frequency-dependent, spatially local and constrained by room reflections, actuator limits and stability.
 
-The next step is not to claim a breakthrough. It is to build a reproducible prototype, compare it with established baselines, measure both interference rejection and target damage, and publish the results — including limitations and failures.
+The underlying methods are established. Whether their organization into an iterative, target-preserving residual-control architecture provides a useful advantage remains unproven. The next step is to build reproducible simulations and controlled experiments, compare both tracks with established baselines, measure interference reduction alongside target preservation and spatial spillover, and publish the results—including limitations and failures.
 
 ---
 
 ## References
 
-1. Lyot, B. (1939). “A Study of the Solar Corona and Prominences without Eclipses.” *Monthly Notices of the Royal Astronomical Society*, 99, 580–594. [NASA ADS full-text scan](https://adsabs.harvard.edu/pdf/1939MNRAS..99..580L).
+### Roman Coronagraph Instrument
+
+1. NASA. (2026, December 7). [NASA's Roman Successfully Masks Glare of Nearby Star Beta Carinae](https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-successfully-masks-glare-of-nearby-star-beta-carinae/). NASA Science. Reports the Beta Carinae technology demonstration, the reported starlight suppression, and the iterative "dark-hole digging" procedure.
+2. NASA. [Roman Coronagraph Systems](https://science.nasa.gov/mission/roman-space-telescope/coronagraph-systems/). Instrument overview covering masks and optics, deformable mirrors, and wavefront sensing and control.
+3. Caltech/IPAC. [Roman Coronagraph Instrument: Key Technologies](https://roman-docs.ipac.caltech.edu/roman-instruments/roman-coronagraph-instrument/key-technologies). Technical overview of wavefront control, deformable mirrors, coronagraphic masks and control methods.
+
+### Acoustics and signal processing
+
+4. Lyot, B. (1939). “A Study of the Solar Corona and Prominences without Eclipses.” *Monthly Notices of the Royal Astronomical Society*, 99, 580–594. [NASA ADS full-text scan](https://adsabs.harvard.edu/pdf/1939MNRAS..99..580L).
 2. Lyot, B. (1939). “Observation of the Sun's Corona and Prominences without Eclipses.” *Nature*, 143, 842–844. [https://doi.org/10.1038/143842a0](https://doi.org/10.1038/143842a0).
 3. Widrow, B., Glover, J. R., McCool, J. M., Kaunitz, J., Williams, C. S., Hearn, R. H., Zeidler, J. R., Dong, E. & Goodlin, R. C. (1975). “Adaptive Noise Cancelling: Principles and Applications.” *Proceedings of the IEEE*, 63(12), 1692–1716. [https://doi.org/10.1109/PROC.1975.10036](https://doi.org/10.1109/PROC.1975.10036).
 4. Nelson, P. A. & Elliott, S. J. (1992). “Active Noise Control: A Tutorial Review.” *IEICE Transactions on Fundamentals*, E75-A(11), 1541–1554. [Publisher page](https://globals.ieice.org/en_transactions/fundamentals/10.1587/e75-a_11_1541/_p).
@@ -423,4 +563,4 @@ The next step is not to claim a breakthrough. It is to build a reproducible prot
 
 ## Research integrity statement
 
-This document presents an exploratory framework and proposed experiments. It does not report completed experiments, validated performance, or peer-reviewed findings. Adaptive noise cancellation, beamforming, and active noise control are established areas of research; this paper does not claim to have invented those methods. Any future claim of improvement will be supported by reproducible comparisons against clearly identified baselines.
+This document presents an exploratory framework and proposed experiments. It does not report completed acoustic experiments, validated acoustic performance, or peer-reviewed findings. The Roman Coronagraph Instrument's optical demonstration is described using NASA's published material; its optical performance is not an acoustic benchmark. Adaptive noise cancellation, beamforming, and active noise control are established areas of research; this paper does not claim to have invented those methods. Any future claim of acoustic improvement will be supported by reproducible comparisons against clearly identified baselines.
