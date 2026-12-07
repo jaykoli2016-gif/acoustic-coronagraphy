@@ -50,6 +50,24 @@ flowchart TD
 
 The two tracks solve related but different problems. Receive-side DSP changes the captured signals; it does not change the physical sound field in the room. Active field control drives secondary loudspeakers and can create localized suppression zones, but its effects are spatially limited and may increase sound elsewhere. A reference channel must contain useful information about the interference and as little of the desired source as practicable.
 
+## First simulation prototype
+
+The repository now includes **Simulation 01 — Active Acoustic Field Suppression**:
+
+- [Python simulation](simulations/active_acoustic_control.py)
+- [Simulation notes and assumptions](simulations/README.md)
+
+An initial 500 Hz idealized free-field run produced approximately **25.5 dB RMS interference reduction** at the defined suppression-zone control points. The secondary field at the target-preservation points was approximately **47.7 dB below** the desired-source field there. These are outputs of a simplified model, not measured room-acoustic results, and they do not establish broadband or venue-wide performance.
+
+Run it from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python simulations/active_acoustic_control.py
+```
+
+The script generates a diagnostic figure under `results/`. The current model is single-frequency and assumes perfectly known free-field transfer functions.
+
 ## Research questions
 
 1. Can a spatial suppression stage reduce a dominant source without unacceptable loss of the target?
