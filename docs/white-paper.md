@@ -1,5 +1,5 @@
 # Acoustic Coronagraphy
-## A Conceptual Framework for Weak-Signal Recovery in Dominant Acoustic Fields
+## A Roman-Inspired Framework for Adaptive Acoustic Wavefront Control and Weak-Signal Recovery
 
 **Author:** Jay Koli  
 **Project:** Independent research in audio engineering and signal processing  
@@ -406,7 +406,7 @@ Active acoustic cancellation is generally effective only over a defined region a
 
 Secondary loudspeakers have finite excursion, power and thermal limits. A controller that attempts to compensate for a poorly conditioned or inaccurate acoustic model may demand excessive output or become unstable. Regularization, output limiting, model-confidence checks, conservative adaptation and a reliable bypass are essential. Active control must not compromise safe sound levels or the normal operation of the venue.
 
-### 8.7 Feedback is a different problem
+### 8.9 Feedback is a different problem
 
 Acoustic feedback is a closed-loop stability problem involving the microphone, signal chain, loudspeaker, room, and return path. The proposed framework may help observe or characterize dominant resonant energy, but it is not a substitute for feedback control, system tuning, microphone placement, gain management, or stable electroacoustic design.
 
@@ -553,11 +553,11 @@ The underlying methods are established. Whether their organization into an itera
 ### Acoustics and signal processing
 
 4. Lyot, B. (1939). “A Study of the Solar Corona and Prominences without Eclipses.” *Monthly Notices of the Royal Astronomical Society*, 99, 580–594. [NASA ADS full-text scan](https://adsabs.harvard.edu/pdf/1939MNRAS..99..580L).
-2. Lyot, B. (1939). “Observation of the Sun's Corona and Prominences without Eclipses.” *Nature*, 143, 842–844. [https://doi.org/10.1038/143842a0](https://doi.org/10.1038/143842a0).
-3. Widrow, B., Glover, J. R., McCool, J. M., Kaunitz, J., Williams, C. S., Hearn, R. H., Zeidler, J. R., Dong, E. & Goodlin, R. C. (1975). “Adaptive Noise Cancelling: Principles and Applications.” *Proceedings of the IEEE*, 63(12), 1692–1716. [https://doi.org/10.1109/PROC.1975.10036](https://doi.org/10.1109/PROC.1975.10036).
-4. Nelson, P. A. & Elliott, S. J. (1992). “Active Noise Control: A Tutorial Review.” *IEICE Transactions on Fundamentals*, E75-A(11), 1541–1554. [Publisher page](https://globals.ieice.org/en_transactions/fundamentals/10.1587/e75-a_11_1541/_p).
-5. Nelson, P. A. & Elliott, S. J. (1992). *Active Control of Sound*. Academic Press.
-6. Chiariotti, P., Martarelli, M. & Castellini, P. (2019). “Acoustic beamforming for noise source localization — Reviews, methodology and applications.” *Mechanical Systems and Signal Processing*, 120, 422–448. [https://doi.org/10.1016/j.ymssp.2018.09.019](https://doi.org/10.1016/j.ymssp.2018.09.019).
+5. Lyot, B. (1939). “Observation of the Sun's Corona and Prominences without Eclipses.” *Nature*, 143, 842–844. [https://doi.org/10.1038/143842a0](https://doi.org/10.1038/143842a0).
+6. Widrow, B., Glover, J. R., McCool, J. M., Kaunitz, J., Williams, C. S., Hearn, R. H., Zeidler, J. R., Dong, E. & Goodlin, R. C. (1975). “Adaptive Noise Cancelling: Principles and Applications.” *Proceedings of the IEEE*, 63(12), 1692–1716. [https://doi.org/10.1109/PROC.1975.10036](https://doi.org/10.1109/PROC.1975.10036).
+7. Nelson, P. A. & Elliott, S. J. (1992). “Active Noise Control: A Tutorial Review.” *IEICE Transactions on Fundamentals*, E75-A(11), 1541–1554. [Publisher page](https://globals.ieice.org/en_transactions/fundamentals/10.1587/e75-a_11_1541/_p).
+8. Nelson, P. A. & Elliott, S. J. (1992). *Active Control of Sound*. Academic Press.
+9. Chiariotti, P., Martarelli, M. & Castellini, P. (2019). “Acoustic beamforming for noise source localization — Reviews, methodology and applications.” *Mechanical Systems and Signal Processing*, 120, 422–448. [https://doi.org/10.1016/j.ymssp.2018.09.019](https://doi.org/10.1016/j.ymssp.2018.09.019).
 
 ---
 
